@@ -9,6 +9,7 @@ using FluentValidation;
 using FluentValidation.AspNetCore;
 using TechRepairSystem.Infrastructure.Seeding;
 using TechRepairSystem.Application.Clients.Validators;
+using TechRepairSystem.Application.Parts;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -22,6 +23,7 @@ builder.Services.AddScoped<IClientService, ClientService>();
 builder.Services.AddScoped<IRepairOrderService, RepairOrderService>();
 builder.Services.AddScoped<ITechnicianService, TechnicianService>();
 builder.Services.AddScoped<IDeviceService, DeviceService>();
+builder.Services.AddScoped<PartService>();
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();

@@ -1,3 +1,4 @@
+
 namespace TechRepairSystem.Application.RepairOrders.DTOs;
 
 public class RepairOrderDto
@@ -11,10 +12,13 @@ public class RepairOrderDto
     public int DeviceId { get; set; }
     public int TechnicianId { get; set; }
 
-    public DateTime CreatedAt { get; set; }
-    public DateTime? ClosedAt { get; set; }
+    public DateTimeOffset? ClosedAt { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+
 
     public string ClientName { get; set; } = string.Empty;
     public string TechnicianName { get; set; } = string.Empty;
     public string DeviceName { get; set; } = string.Empty;
+        public string DeviceModel { get; set; } = string.Empty;
+
 }

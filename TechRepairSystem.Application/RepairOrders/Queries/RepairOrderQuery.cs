@@ -10,7 +10,7 @@ public class RepairOrderQuery
     public decimal? MinCost { get; set; }
     public decimal? MaxCost { get; set; }
 
-    // Pagination
+
     public int Page { get; set; } = 1;
     public int PageSize { get; set; } = 10;
 }

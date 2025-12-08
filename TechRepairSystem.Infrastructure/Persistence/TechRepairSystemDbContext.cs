@@ -21,6 +21,9 @@ namespace TechRepairSystem.Infrastructure.Persistence
         public DbSet<Part> Parts { get; set; }
         public DbSet<RepairPart> RepairParts { get; set; }
         public DbSet<RepairOrder> RepairOrders { get; set; }
+        public DbSet<Diagnostic> Diagnostics { get; set; }
+        public DbSet<RepairOrderPart> RepairOrderParts { get; set; }
+        public DbSet<ServiceHistory> ServiceHistories { get; set; }
 
 
 
@@ -29,6 +32,7 @@ namespace TechRepairSystem.Infrastructure.Persistence
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.ApplyConfiguration(new RepairOrderConfiguration());
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(TechRepairSystemDbContext).Assembly);
 
 
             modelBuilder.Entity<RepairPart>()
@@ -43,6 +47,21 @@ namespace TechRepairSystem.Infrastructure.Persistence
                 .HasOne(rp => rp.Part)
                 .WithMany(p => p.RepairParts)
                 .HasForeignKey(rp => rp.PartId);
+
+
+            modelBuilder.Entity<RepairOrderPart>()
+                .HasKey(rp => rp.Id);
+
+            modelBuilder.Entity<RepairOrderPart>()
+                .HasOne(rp => rp.RepairOrder)
+                .WithMany(ro => ro.RepairOrderParts)
+                .HasForeignKey(rp => rp.RepairOrderId);
+
+            modelBuilder.Entity<RepairOrderPart>()
+                .HasOne(rp => rp.Part)
+                .WithMany(p => p.RepairOrderParts)
+                .HasForeignKey(rp => rp.PartId);
+
 
 
             modelBuilder.Entity<Device>()
@@ -89,6 +108,12 @@ namespace TechRepairSystem.Infrastructure.Persistence
         .WithMany(t => t.RepairOrders)
         .HasForeignKey(ro => ro.TechnicianId)
         .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<ServiceHistory>(e =>
+        {
+            e.Property(x => x.Action).HasMaxLength(500);
+        });
+
         
         }
     }

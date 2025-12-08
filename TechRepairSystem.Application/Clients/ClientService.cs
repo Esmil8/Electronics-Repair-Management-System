@@ -15,6 +15,7 @@ namespace TechRepairSystem.Application.Clients
             _context = context;
         }
 
+
         public async Task<ClientResponse> CreateAsync(ClientRequest request)
         {
             var client = new Client
@@ -35,6 +36,7 @@ namespace TechRepairSystem.Application.Clients
                 Email = client.Email
             };
         }
+
 
         public async Task<ClientResponse?> GetByIdAsync(int id)
         {
@@ -63,8 +65,8 @@ namespace TechRepairSystem.Application.Clients
                     Name = c.Name,
                     Phone = c.Phone,
                     Email = c.Email
-                })
-                .ToListAsync();
+
+                }).ToListAsync();
         }
 
         public async Task<IEnumerable<ClientResponse>> SearchByNameAsync(string name)
@@ -76,9 +78,8 @@ namespace TechRepairSystem.Application.Clients
                     Id = c.Id,
                     Name = c.Name,
                     Phone = c.Phone,
-                    Email = c.Email
-                })
-                .ToListAsync();
+                    Email = c.Email 
+                }).ToListAsync();
         }
 
 

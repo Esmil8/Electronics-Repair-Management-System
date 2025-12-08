@@ -8,6 +8,7 @@ namespace TechRepairSystem.API.Controllers
     [Route("api/[controller]")]
     public class DevicesController : ControllerBase
     {
+
         private readonly IDeviceService _deviceService;
 
         public DevicesController(IDeviceService deviceService)
@@ -23,6 +24,7 @@ namespace TechRepairSystem.API.Controllers
             return Ok(devices);
         }
 
+
         [HttpGet("{id:int}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -30,6 +32,7 @@ namespace TechRepairSystem.API.Controllers
             if (device is null) return NotFound();
             return Ok(device);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] DeviceCreateDto dto)
@@ -46,6 +49,7 @@ namespace TechRepairSystem.API.Controllers
             if (updated is null) return NotFound();
             return Ok(updated);
         }
+
 
 
         [HttpDelete("{id:int}")]

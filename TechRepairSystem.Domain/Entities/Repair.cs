@@ -14,6 +14,6 @@ namespace TechRepairSystem.Domain.Entities
         public int TechnicianId { get; set; }
         public required Technician Technician { get; set; }
 
-        public List<RepairPart> RepairParts { get; set; } = new();
+        public ICollection<RepairPart> RepairParts { get; set; } = new List<RepairPart>();
     }
 }

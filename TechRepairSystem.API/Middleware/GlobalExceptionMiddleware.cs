@@ -13,6 +13,7 @@ public class GlobalExceptionMiddleware
         _log = log;
     }
 
+
     public async Task Invoke(HttpContext httpContext)
     {
         try

@@ -12,4 +12,6 @@ public class PagedResult<T>
 
 
     public int TotalPages => (int)Math.Ceiling((double)TotalItems / PageSize);
+    public bool HasPrevious => Page > 1;
+    public bool HasNext => Page < TotalPages;
 }

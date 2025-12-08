@@ -6,6 +6,7 @@ namespace TechRepairSystem.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+
     public class ClientsController : ControllerBase
     {
         private readonly IClientService _clientService;
@@ -15,12 +16,14 @@ namespace TechRepairSystem.API.Controllers
             _clientService = clientService;
         }
 
+
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             var clients = await _clientService.GetAllAsync();
             return Ok(clients);
         }
+
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
@@ -30,14 +33,15 @@ namespace TechRepairSystem.API.Controllers
             return Ok(client);
         }
 
+
         [HttpGet("search")]
         public async Task<IActionResult> SearchByName([FromQuery] string name)
         {
             if (string.IsNullOrWhiteSpace(name))
-                return BadRequest("The 'name' query parameter is required.");
+                return BadRequest("The name query parameter is required.");
 
             if (name.Length > 120)
-                return BadRequest("The 'name' cannot exceed 120 characters.");
+                return BadRequest("The name cannot exceed 120 characters.");
 
             var clients = await _clientService.SearchByNameAsync(name);
             return Ok(clients);

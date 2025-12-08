@@ -17,7 +17,7 @@ namespace TechRepairSystem.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.10")
+                .HasAnnotation("ProductVersion", "8.0.0")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -114,6 +114,32 @@ namespace TechRepairSystem.Infrastructure.Migrations
                     b.ToTable("Devices");
                 });
 
+            modelBuilder.Entity("TechRepairSystem.Domain.Entities.Diagnostic", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<int>("RepairOrderId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairOrderId");
+
+                    b.ToTable("Diagnostics");
+                });
+
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.Part", b =>
                 {
                     b.Property<int>("Id")
@@ -121,6 +147,10 @@ namespace TechRepairSystem.Infrastructure.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -220,6 +250,40 @@ namespace TechRepairSystem.Infrastructure.Migrations
                     b.ToTable("RepairOrders");
                 });
 
+            modelBuilder.Entity("TechRepairSystem.Domain.Entities.RepairOrderPart", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("PartId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<int>("RepairOrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RepairPartPartId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RepairPartRepairId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PartId");
+
+                    b.HasIndex("RepairOrderId");
+
+                    b.HasIndex("RepairPartRepairId", "RepairPartPartId");
+
+                    b.ToTable("RepairOrderParts");
+                });
+
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.RepairPart", b =>
                 {
                     b.Property<int>("RepairId")
@@ -228,17 +292,42 @@ namespace TechRepairSystem.Infrastructure.Migrations
                     b.Property<int>("PartId")
                         .HasColumnType("int");
 
-                    b.Property<int>("Id")
-                        .HasColumnType("int");
-
-                    b.Property<int>("Quantity")
-                        .HasColumnType("int");
-
                     b.HasKey("RepairId", "PartId");
 
                     b.HasIndex("PartId");
 
                     b.ToTable("RepairParts");
+                });
+
+            modelBuilder.Entity("TechRepairSystem.Domain.Entities.ServiceHistory", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("RepairOrderId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("RepairOrderId1")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RepairOrderId");
+
+                    b.HasIndex("RepairOrderId1");
+
+                    b.ToTable("ServiceHistories");
                 });
 
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.Technician", b =>
@@ -279,6 +368,17 @@ namespace TechRepairSystem.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Client");
+                });
+
+            modelBuilder.Entity("TechRepairSystem.Domain.Entities.Diagnostic", b =>
+                {
+                    b.HasOne("TechRepairSystem.Domain.Entities.RepairOrder", "RepairOrder")
+                        .WithMany("Diagnostics")
+                        .HasForeignKey("RepairOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RepairOrder");
                 });
 
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.Repair", b =>
@@ -331,6 +431,29 @@ namespace TechRepairSystem.Infrastructure.Migrations
                     b.Navigation("Technician");
                 });
 
+            modelBuilder.Entity("TechRepairSystem.Domain.Entities.RepairOrderPart", b =>
+                {
+                    b.HasOne("TechRepairSystem.Domain.Entities.Part", "Part")
+                        .WithMany("RepairOrderParts")
+                        .HasForeignKey("PartId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("TechRepairSystem.Domain.Entities.RepairOrder", "RepairOrder")
+                        .WithMany("RepairOrderParts")
+                        .HasForeignKey("RepairOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TechRepairSystem.Domain.Entities.RepairPart", null)
+                        .WithMany("RepairOrderParts")
+                        .HasForeignKey("RepairPartRepairId", "RepairPartPartId");
+
+                    b.Navigation("Part");
+
+                    b.Navigation("RepairOrder");
+                });
+
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.RepairPart", b =>
                 {
                     b.HasOne("TechRepairSystem.Domain.Entities.Part", "Part")
@@ -348,6 +471,21 @@ namespace TechRepairSystem.Infrastructure.Migrations
                     b.Navigation("Part");
 
                     b.Navigation("Repair");
+                });
+
+            modelBuilder.Entity("TechRepairSystem.Domain.Entities.ServiceHistory", b =>
+                {
+                    b.HasOne("TechRepairSystem.Domain.Entities.RepairOrder", "RepairOrder")
+                        .WithMany("ServiceHistories")
+                        .HasForeignKey("RepairOrderId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("TechRepairSystem.Domain.Entities.RepairOrder", null)
+                        .WithMany("History")
+                        .HasForeignKey("RepairOrderId1");
+
+                    b.Navigation("RepairOrder");
                 });
 
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.Client", b =>
@@ -368,12 +506,30 @@ namespace TechRepairSystem.Infrastructure.Migrations
 
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.Part", b =>
                 {
+                    b.Navigation("RepairOrderParts");
+
                     b.Navigation("RepairParts");
                 });
 
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.Repair", b =>
                 {
                     b.Navigation("RepairParts");
+                });
+
+            modelBuilder.Entity("TechRepairSystem.Domain.Entities.RepairOrder", b =>
+                {
+                    b.Navigation("Diagnostics");
+
+                    b.Navigation("History");
+
+                    b.Navigation("RepairOrderParts");
+
+                    b.Navigation("ServiceHistories");
+                });
+
+            modelBuilder.Entity("TechRepairSystem.Domain.Entities.RepairPart", b =>
+                {
+                    b.Navigation("RepairOrderParts");
                 });
 
             modelBuilder.Entity("TechRepairSystem.Domain.Entities.Technician", b =>

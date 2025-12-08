@@ -23,7 +23,7 @@ namespace TechRepairSystem.Infrastructure.Configurations
                 .IsRequired();
 
 
-            // 🔥 IMPORTANTÍSIMO: NO ACTION EN TODAS LAS RELACIONES
+    
             builder.HasOne(ro => ro.Client)
                 .WithMany(c => c.RepairOrders)
                 .HasForeignKey(ro => ro.ClientId)

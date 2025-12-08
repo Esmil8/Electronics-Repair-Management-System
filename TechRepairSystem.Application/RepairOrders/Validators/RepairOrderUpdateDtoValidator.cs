@@ -9,7 +9,7 @@ public class RepairOrderUpdateDtoValidator : AbstractValidator<RepairOrderUpdate
     public RepairOrderUpdateDtoValidator()
     {
         RuleFor(x => x.Description)
-            .NotEmpty().WithMessage("Description is required.")
+            .NotEmpty().WithMessage("Description is required")
             .MaximumLength(250);
 
         RuleFor(x => x.EstimatedCost)
@@ -18,7 +18,7 @@ public class RepairOrderUpdateDtoValidator : AbstractValidator<RepairOrderUpdate
         RuleFor(x => x.Status)
             .NotEmpty()
             .Must(BeValidStatus)
-            .WithMessage("Invalid status. Allowed: Pending, InProgress, Completed, Cancelled.");
+            .WithMessage("Invalid status  Allowed: Pending, InProgress, Completed, Cancelled");
     }
 
     private bool BeValidStatus(string status)
